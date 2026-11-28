@@ -196,7 +196,10 @@ if(FALTANTE_URL){$('falt').hidden=false;
     const lista=$('faltLista').value;try{localStorage.setItem('faltLista',lista)}catch(_){}
     $('faltBtn').disabled=true;$('faltMsg').textContent='Cargando…';
     try{const r=await fetch(FALTANTE_URL,{method:'POST',body:JSON.stringify({nombre,lista})});const j=await r.json();
-      if(j.ok){$('faltMsg').textContent='Cargado en Trello: '+nombre;$('faltTxt').value=''}else $('faltMsg').textContent='No se pudo cargar. Probá de nuevo.'}
+      const M={desmarcado:'Ya estaba en la lista, lo desmarqué: ',ya:'Ya figura como faltante: ',agregado:'Agregado a Faltante PS2: '};
+      if(j.ok){$('faltMsg').textContent=(M[j.accion]||'Cargado en Trello: ')+(j.item||nombre);$('faltTxt').value=''}
+      else if(j.error==='varios')$('faltMsg').textContent='Hay varios parecidos: '+j.opciones.join(' · ')+'. Escribilo más completo.';
+      else $('faltMsg').textContent='No se pudo cargar. Probá de nuevo.'}
     catch(_){$('faltMsg').textContent='No se pudo cargar. Revisá la conexión y probá de nuevo.'}
     $('faltBtn').disabled=false;$('faltTxt').focus()})}
 // Configuración de Firebase y Gmail del dueño: vienen de config.js (compartido con la calculadora)
