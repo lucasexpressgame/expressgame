@@ -188,10 +188,14 @@ $('persona').onclick=()=>{if(!pmode){if(!mine)mine=accesos.filter(a=>a.g).map(a=
 $('reset').onclick=()=>{mine=null;saveMine();pmode=false;$('persona').textContent='Personalizar mi fila';$('reset').hidden=true;render()};
 $('toggleEdit').onclick=()=>{document.body.classList.toggle('editing');$('toggleEdit').textContent=editing()?'Listo':'Editar accesos';render()};
 
+const LOCAL=(()=>{const v=(new URLSearchParams(location.search).get('local')||'').replace(/\D/g,'');return v==='13'||v==='49'?v:''})();
+if(LOCAL)document.querySelector('.brand p').textContent+=' · Local '+LOCAL;
 // Faltantes: dirección de la app de Google Apps Script que carga la tarjeta en Trello
 const FALTANTE_URL='https://script.google.com/macros/s/AKfycbyxVAdfKV_yyQtWbQvL3-f62_i7gyUYHvAK8X8RrKC3cpP1C65om_P2u-ASUG8jfgZdmw/exec';
 if(FALTANTE_URL){$('falt').hidden=false;
   try{const l=localStorage.getItem('faltLista');if(l)$('faltLista').value=l}catch(e){}
+  // Link por local: ?local=13 o ?local=49 deja ese local elegido al abrir (se puede cambiar a mano)
+  if(LOCAL)$('faltLista').value='local'+LOCAL;
   $('falt').addEventListener('submit',async e=>{e.preventDefault();const nombre=$('faltTxt').value.trim();if(!nombre)return;
     const lista=$('faltLista').value;try{localStorage.setItem('faltLista',lista)}catch(_){}
     $('faltBtn').disabled=true;$('faltMsg').textContent='Cargando…';
